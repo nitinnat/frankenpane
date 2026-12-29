@@ -1,4 +1,4 @@
-# Adaptive UI — Technical Design
+# Frankenpane — Technical Design
 
 ## Status and handoff
 

@@ -1,4 +1,4 @@
-# Adaptive UI — Product Requirements
+# Frankenpane — Product Requirements
 
 ## Product goal
 

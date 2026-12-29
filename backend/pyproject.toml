@@ -1,10 +1,10 @@
 [tool.poetry]
-name = "custom-jev-ui"
+name = "frankenpane"
 version = "0.1.0"
 description = "Service-agnostic adaptive UI planner"
-authors = ["Custom Jev UI contributors"]
+authors = ["Frankenpane contributors"]
 license = "MIT"
-packages = [{ include = "custom_jev_ui" }]
+packages = [{ include = "frankenpane" }]
 
 [tool.poetry.dependencies]
 python = "^3.12"

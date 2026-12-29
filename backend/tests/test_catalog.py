@@ -1,8 +1,8 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-from custom_jev_ui.catalog import candidates, parse_openapi
-from custom_jev_ui.planner import parameter_options
+from frankenpane.catalog import candidates, parse_openapi
+from frankenpane.planner import parameter_options, sort_options
 
 
 def test_unrelated_service_uses_the_same_catalog_path() -> None:
@@ -35,6 +35,19 @@ def test_literal_time_window_is_a_parameter_candidate() -> None:
 
 
 def _toy_openapi() -> dict:
-    from custom_jev_ui.toy_api import app
+    from frankenpane.toy_api import app
 
     return app.openapi()
+
+
+def test_currency_metadata_comes_from_the_schema() -> None:
+    fields = {field.name: field.currency for field in parse_openapi(_toy_openapi())["listTransactions"].fields}
+    assert fields["amount"] == "USD"
+    assert fields["date"] is None
+
+
+def test_sort_options_cover_orderable_fields_only() -> None:
+    options = sort_options(parse_openapi(_toy_openapi())["listTransactions"])
+    assert options["amount_desc"][0] == {"field": "amount", "direction": "desc"}
+    assert options["service"][0] is None
+    assert not any(name.startswith(("merchant", "category")) for name in options)

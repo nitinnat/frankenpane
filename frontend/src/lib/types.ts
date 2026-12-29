@@ -7,6 +7,7 @@ export type PlanNode = {
   fields: { x: string | null; y: string | null }
   layout: { order: number; width: 'third' | 'half' | 'full'; height: string }
   treatment?: 'standard' | 'explore' | 'spotlight' | 'compact'
+  sort?: { field: string; direction: 'asc' | 'desc' } | null
 }
 
 export type Plan = {
@@ -24,6 +25,6 @@ export type Experience = {
 
 export type Catalog = {
   service: string
-  operations: { id: string; method: string; description: string; requestFields: { name: string; kind: string }[] }[]
+  operations: { id: string; method: string; description: string; fields: { name: string; kind: string; currency: string | null }[]; requestFields: { name: string; kind: string }[] }[]
   components: string[]
 }

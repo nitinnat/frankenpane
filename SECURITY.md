@@ -2,7 +2,7 @@
 
 ## Project status
 
-Custom Jev UI is a work in progress and does not currently have a production-supported release. Authentication, end-user authorization, tenant isolation, and connected-service credential management are not implemented. Use it only with local, public, or non-sensitive test services.
+Frankenpane is a work in progress and does not currently have a production-supported release. Authentication, end-user authorization, tenant isolation, and connected-service credential management are not implemented. Use it only with local, public, or non-sensitive test services.
 
 ## Reporting a vulnerability
 

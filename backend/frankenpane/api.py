@@ -3,6 +3,7 @@ import json
 import logging
 import os
 from contextlib import asynccontextmanager
+from dataclasses import asdict
 from typing import Any
 
 import httpx
@@ -10,8 +11,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from custom_jev_ui.catalog import Operation, candidates, parse_openapi
-from custom_jev_ui.planner import make_plan
+from frankenpane.catalog import Operation, candidates, parse_openapi
+from frankenpane.planner import make_plan, sort_options
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -33,7 +34,7 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="Custom Jev UI Planner", lifespan=lifespan)
+app = FastAPI(title="Frankenpane Planner", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],
@@ -67,6 +68,8 @@ def validate(plan: dict[str, Any]) -> None:
         allowed_params = {parameter.name for parameter in operation.parameters}
         if not set(node["parameters"]) <= allowed_params:
             raise ValueError(f"Invalid parameters for {operation.id}")
+        if node.get("sort") not in [value for value, _ in sort_options(operation).values()]:
+            raise ValueError(f"Invalid sort for {operation.id}")
         if node["layout"]["width"] not in {"third", "half", "full"}:
             raise ValueError("Invalid component width")
 
@@ -111,6 +114,7 @@ def catalog() -> dict[str, Any]:
                 "id": operation.id,
                 "method": operation.method,
                 "description": operation.description,
+                "fields": [asdict(field) for field in operation.fields],
                 "requestFields": [{"name": field.name, "kind": field.kind} for field in operation.request_fields],
             }
             for operation in operations.values()
