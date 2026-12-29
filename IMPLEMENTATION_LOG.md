@@ -36,3 +36,5 @@
 ## 2026-12-29
 
 - Renamed the product from Custom Jev UI to Frankenpane (`frankenpane`): repository, Python package, Compose project, package metadata, interface labels, tests, and documentation. Jev is still the decision model behind it. Earlier entries keep the old names. Compose now creates `frankenpane-*` containers; existing `custom-jev-ui-*` containers and images are unused.
+- Retook the README GIF and screenshots with the new name. Verified in Docker: four backend tests, the frontend type check and production build, and the live browser smoke test.
+- Open problem: Jev sometimes drops part of a compound request. "Show me spending by category this quarter with the largest transactions" returned only the category chart in 2 of 10 repeated calls; the other 8 also included the transactions table.
