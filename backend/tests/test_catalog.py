@@ -1,8 +1,8 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-from custom_jev_ui.catalog import candidates, parse_openapi
-from custom_jev_ui.planner import parameter_options, sort_options
+from frankenpane.catalog import candidates, parse_openapi
+from frankenpane.planner import parameter_options, sort_options
 
 
 def test_unrelated_service_uses_the_same_catalog_path() -> None:
@@ -35,7 +35,7 @@ def test_literal_time_window_is_a_parameter_candidate() -> None:
 
 
 def _toy_openapi() -> dict:
-    from custom_jev_ui.toy_api import app
+    from frankenpane.toy_api import app
 
     return app.openapi()
 

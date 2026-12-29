@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import Any
 
-from custom_jev_ui.components import COMPONENTS, PRESENTATION_COMPONENTS
+from frankenpane.components import COMPONENTS, PRESENTATION_COMPONENTS
 
 
 @dataclass(frozen=True)

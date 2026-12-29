@@ -32,3 +32,7 @@
 - Cartesian charts reserve right margin for the last x-axis label.
 - Jev now chooses a row ordering for each read operation with an array response, from its number and date fields or the service order. The choice goes in the same batched call, appears as `sort` on row nodes, is checked by the plan validator, and sets the initial client-side sort. A live run ordered "largest transactions" by amount descending and "recent transactions" by date descending. The toy API has no server-side sort or limit parameter, so ordering applies to the fetched rows only. "This quarter" still resolves to the default 30-day window because only "N days" phrases become parameter candidates.
 - Verified in Docker: four backend tests, the frontend production build, and live browser runs of the README prompts at 1440x900.
+
+## 2026-12-29
+
+- Renamed the product from Custom Jev UI to Frankenpane (`frankenpane`): repository, Python package, Compose project, package metadata, interface labels, tests, and documentation. Jev is still the decision model behind it. Earlier entries keep the old names. Compose now creates `frankenpane-*` containers; existing `custom-jev-ui-*` containers and images are unused.

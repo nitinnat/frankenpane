@@ -1,14 +1,14 @@
-# Custom Jev UI
+# Frankenpane
 
-### Bring the backend. Custom Jev UI will figure out the interface.
+### Bring the backend. Frankenpane will figure out the interface.
 
 ![Asking for a finance dashboard, then revising it in conversation](docs/screenshots/demo.gif)
 
 Most backends already know how to do useful things. They can find orders, analyze spending, update records, run reports, or manage an entire business. But giving people a good way to use those capabilities usually means building and maintaining another application by hand.
 
-Custom Jev UI is an open-source experiment built around a simple idea: **if a backend can describe its APIs, it should not need a custom-built interface for every use case.** Point Custom Jev UI at an API specification—starting with OpenAPI—and it turns the available operations into a customizable UI layer.
+Frankenpane is an open-source experiment built around a simple idea: **if a backend can describe its APIs, it should not need a custom-built interface for every use case.** Point Frankenpane at an API specification—starting with OpenAPI—and it turns the available operations into a customizable UI layer.
 
-A user can ask for what they need in plain language: a dashboard, a searchable workspace, a focused record viewer, an action form, or something the product team never thought to prebuild. [TypeSafe Jev](https://typesafe.ai/) chooses from trusted API operations, UI components, layouts, and visual styles. Custom Jev UI validates those choices, fetches the data, and assembles the experience at runtime. The user can keep talking to it, and the interface can keep changing with the conversation.
+A user can ask for what they need in plain language: a dashboard, a searchable workspace, a focused record viewer, an action form, or something the product team never thought to prebuild. [TypeSafe Jev](https://typesafe.ai/), the decision model that powers Frankenpane, chooses from trusted API operations, UI components, layouts, and visual styles. Frankenpane validates those choices, fetches the data, and assembles the experience at runtime. The user can keep talking to it, and the interface can keep changing with the conversation.
 
 The long-term goal is straightforward: **give any backend with a useful API specification a rich, adaptable frontend without requiring its team to build one from scratch.**
 
@@ -20,7 +20,7 @@ The long-term goal is straightforward: **give any backend with a useful API spec
 </table>
 
 > [!WARNING]
-> **Custom Jev UI is a work in progress.** It is suitable for local experimentation with sample or non-sensitive services. Authentication, end-user authorization, tenant isolation, and several production safeguards are still under development. Do not connect it to sensitive or production systems yet.
+> **Frankenpane is a work in progress.** It is suitable for local experimentation with sample or non-sensitive services. Authentication, end-user authorization, tenant isolation, and several production safeguards are still under development. Do not connect it to sensitive or production systems yet.
 
 ## What works today
 
@@ -65,8 +65,8 @@ The local stack contains:
 ### Run the included demo
 
 ```bash
-git clone https://github.com/nitinnat/custom-jev-ui.git
-cd custom-jev-ui
+git clone https://github.com/nitinnat/frankenpane.git
+cd frankenpane
 cp .env.example .env
 ```
 
@@ -128,7 +128,7 @@ The service should provide:
 - JSON request and response schemas;
 - response shapes supported by the current component registry.
 
-Custom Jev UI currently calls the configured base URL without service authentication. Support for service credentials and per-user authorization is planned. Use only local, public, or otherwise non-sensitive test services for now.
+Frankenpane currently calls the configured base URL without service authentication. Support for service credentials and per-user authorization is planned. Use only local, public, or otherwise non-sensitive test services for now.
 
 ## Configuration
 
@@ -162,7 +162,7 @@ The browser smoke test uses Playwright and makes live Jev calls, so it requires 
 
 ```bash
 docker run --rm \
-  --network custom-jev-ui_default \
+  --network frankenpane_default \
   -v "$PWD/frontend/tests:/tests" \
   mcr.microsoft.com/playwright/python:v1.55.0-noble \
   bash -lc 'pip install -q playwright==1.55.0 && python /tests/smoke.py'
@@ -188,4 +188,4 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for ways to help. Security limitations 
 
 ## License
 
-Custom Jev UI is available under the [MIT License](./LICENSE).
+Frankenpane is available under the [MIT License](./LICENSE).

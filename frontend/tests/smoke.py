@@ -4,7 +4,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 def submit(page, prompt: str) -> None:
-    page.get_by_role("textbox", name="Ask Custom Jev UI").fill(prompt)
+    page.get_by_role("textbox", name="Ask Frankenpane").fill(prompt)
     page.get_by_role("button", name="Send request").click()
 
 

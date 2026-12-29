@@ -1,6 +1,6 @@
-# Contributing to Custom Jev UI
+# Contributing to Frankenpane
 
-Custom Jev UI is an early-stage open-source project. Contributions that improve its service neutrality, component contracts, safety boundaries, accessibility, documentation, and automated coverage are welcome.
+Frankenpane is an early-stage open-source project. Contributions that improve its service neutrality, component contracts, safety boundaries, accessibility, documentation, and automated coverage are welcome.
 
 ## Before starting
 

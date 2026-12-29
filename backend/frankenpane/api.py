@@ -11,8 +11,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from custom_jev_ui.catalog import Operation, candidates, parse_openapi
-from custom_jev_ui.planner import make_plan, sort_options
+from frankenpane.catalog import Operation, candidates, parse_openapi
+from frankenpane.planner import make_plan, sort_options
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -34,7 +34,7 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="Custom Jev UI Planner", lifespan=lifespan)
+app = FastAPI(title="Frankenpane Planner", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],

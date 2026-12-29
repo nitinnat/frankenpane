@@ -5,7 +5,7 @@ from typing import Any
 
 from typesafe_sdk import AsyncTypeSafeClient, Choice, Noul, Score
 
-from custom_jev_ui.catalog import ComponentCandidate, Operation, candidates
+from frankenpane.catalog import ComponentCandidate, Operation, candidates
 
 logger = logging.getLogger(__name__)
 

@@ -1,4 +1,4 @@
-# Custom Jev UI — Product Requirements
+# Frankenpane — Product Requirements
 
 ## Product goal
 
